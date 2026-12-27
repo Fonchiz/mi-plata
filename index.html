@@ -306,7 +306,7 @@ input:not([type=checkbox]),select{transition:border-color .2s}
 .cpt{display:flex;align-items:center;gap:14px}.hero .cpt .scn{width:38%;flex:none;margin:0;overflow:hidden}.cpt .scn svg{width:100%;overflow:hidden;clip-path:none;border-radius:10px}.cpt .scn .sm{display:none}.cpt .grow{min-width:0}.cpt .total{font-size:2.1em}.cpt .total.long{font-size:1.5em}.cpt .lab{line-height:1.2}
 .mini{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:.9em;color:var(--heroMut)}.mini .num{color:var(--heroInk);font-weight:700}.l-compacto .meter{margin-bottom:0}.l-semana .ft,.l-mitades .ft,.l-mes .ft,.l-anillo .ft{margin-top:14px}
 /* Editor */
-.tpv{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -16px;padding:10px 0 12px;border-bottom:1px solid var(--line)}.phn{width:360px;zoom:.62;margin:0 auto;background:var(--bg);border:5px solid var(--line);border-radius:30px;overflow:hidden;pointer-events:none}
+.tpv{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -16px;padding:10px 0 12px;border-bottom:1px solid var(--line);overflow:hidden}.phn{width:360px;position:absolute;top:10px;left:50%;margin-left:-180px;transform:scale(.62);transform-origin:50% 0;background:var(--bg);border:5px solid var(--line);border-radius:30px;overflow:hidden;pointer-events:none}
 .lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.lay{border:2px solid var(--line);border-radius:min(var(--r),14px);padding:8px 4px;font-size:.88em;text-align:center;background:var(--card);color:var(--ink);transition:transform .2s var(--spring)}.lay svg{display:block;width:64px;margin:0 auto 6px}.lay.on{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel);font-weight:700}.lay:active{transform:scale(.95)}
 [data-theme=paradero] .stp,[data-theme=noche] .stp,[data-theme=espacio] .stp,[data-theme=arcade] .stp{margin:18px -22px 0}
 .cpm{display:block;color:var(--heroInk);margin-top:4px;text-wrap:balance}.cpt .cpm{display:none}.say0{margin-top:14px;padding:10px 14px;border-radius:min(var(--r),16px);background:color-mix(in srgb,var(--heroInk) 8%,transparent)}.say0 b,.say0 span{display:block}.say0 .sm{color:var(--heroMut)}[data-theme=boleta] .say0{background:none;border:1.5px dashed var(--line);text-align:center}
@@ -379,7 +379,7 @@ input:not([type=checkbox]),select{transition:border-color .2s}
 .setup>.grow{padding-bottom:16px}
 /* Ordenar secciones */
 .ordw{display:grid;grid-template-columns:clamp(92px,30vw,132px) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}.ordw>*{min-width:0}
-#mp{border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}.mpi{width:360px;margin:0 auto;padding-bottom:20px;pointer-events:none}.mpi *{animation:none!important}.mpi [data-s]{border-radius:14px}.mpi .lit{outline:8px solid var(--sel);outline-offset:4px}
+#mp{border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}.mpi{width:360px;transform-origin:0 0;padding-bottom:20px;pointer-events:none}.mpi *{animation:none!important}.mpi [data-s]{border-radius:14px}.mpi .lit{outline:8px solid var(--sel);outline-offset:4px}
 #ords{position:relative}.oro{display:flex;align-items:center;gap:6px;min-height:56px;border-bottom:1px solid var(--line);background:var(--card)}#ords.mv .oro:not(.up){transition:transform .2s var(--ease)}.oro.up{position:relative;z-index:2;border-radius:min(var(--r),12px);box-shadow:0 6px 18px rgba(8,8,18,.28),0 0 0 2px var(--sel)}
 .hnd{flex:none;width:38px;height:52px;display:grid;place-items:center;color:var(--mut);touch-action:none;cursor:grab}.onm{flex:1;min-width:0;text-align:left;font-size:.92em;line-height:1.2;overflow-wrap:break-word;min-height:44px;display:block;align-content:center}.onm svg{width:14px;height:14px;opacity:.6;vertical-align:-2px;display:inline}[data-theme=boleta] .onm{font-size:.76em}p .i{width:1.1em;height:1.1em;vertical-align:-.2em}
 #bp{background:var(--bg);border-radius:min(var(--r),14px);padding:12px;margin:12px 0;overflow:hidden}#bp .chips{flex-wrap:wrap;margin:0;padding:0}
@@ -2391,7 +2391,7 @@ const muestra=f=>demo(()=>{const c=curM(),d=today(),ct=(id,name,icon,kind,x)=>({
 const OL=()=>F&&F.k==='ana'?S.ana:S.home;
 const orPrev=()=>`<div class="mpi">${muestra(()=>F.k==='ana'?vStats(1):vHome(1)).replace(/data-a="new\w+"/g,'data-x').replace(/ (data-(a|v|cn|v2)|id(?!="(c|rm)\d))="[^"]*"/g,'')}</div>`;
 /* La vista previa se achica hasta calzar con el alto de la lista. */
-function fitOr(){const p=$('#mp'),e=p&&p.firstElementChild;if(!e)return;const w=p.clientWidth;e.style.zoom=1;e.style.zoom=Math.min(w/360,Math.max(300,$('#ords').offsetHeight-6)/e.offsetHeight).toFixed(4)}
+function fitOr(){const p=$('#mp'),e=p&&p.firstElementChild;if(!e)return;const w=p.clientWidth;const k=Math.min(w/360,Math.max(300,$('#ords').offsetHeight-6)/e.offsetHeight);e.style.transform=`scale(${k.toFixed(4)})`;e.style.marginLeft=Math.max(0,(w-360*k)/2)+'px';p.style.height=Math.ceil(e.offsetHeight*k)+p.offsetHeight-p.clientHeight+'px'}
 function reOr(id){const p=$('#mp');if(!p)return;p.innerHTML=orPrev();fitOr();lit(id,true)}
 /* Marca en la vista previa la sección que se está tocando. */
 function lit(id,off){const e=id&&$(`#mp [data-s="${id}"]`);document.querySelectorAll('#mp .lit').forEach(x=>x.classList.remove('lit'));if(!e)return;e.classList.add('lit');if(off)setTimeout(()=>e.classList.remove('lit'),900)}
@@ -2608,7 +2608,7 @@ function tint(){if(ST)return;const bg=bgOf(document.body),e=$('#app .hero:not(.p
   const hx=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),lt=c=>inkOn(hx(c))!=='#ffffff',k=hx(a)+hx(b);if(k===BK)return;BK=k;N.bars(hx(a),hx(b),lt(a),lt(b))}
 {let w=0;$('#app').addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(()=>{w=0;tint()})},{passive:true});const o=new MutationObserver(()=>tint());for(const s of['#sheet','#tour'])o.observe($(s),{attributes:true,attributeFilter:['hidden'],childList:true})}
 /* Achica la vista previa hasta que se vea entera, sin cambiar el alto que ocupa. */
-function fitPh(){const p=$('#topb .phn');if(!p)return;const h=Math.round(Math.max(190,Math.min(330,innerHeight*(S.setup?.29:.34))));p.style.zoom=1;p.style.zoom=Math.min(.74,h/p.offsetHeight,(innerWidth-32)/p.offsetWidth).toFixed(3);p.parentNode.style.height=h+22+'px'}
+function fitPh(){const p=$('#topb .phn');if(!p)return;const h=Math.round(Math.max(190,Math.min(330,innerHeight*(S.setup?.29:.34))));/* transform y no zoom: Safari achica las cajas con zoom, pero deja las letras grandes. */p.style.transform=`scale(${Math.min(.74,h/p.offsetHeight,(innerWidth-32)/p.offsetWidth).toFixed(3)})`;p.parentNode.style.height=h+22+'px'}
 document.fonts?.ready.then(fitPh);
 function render(keep){
   theme();const a=$('#app'),y=a.scrollTop;
@@ -2758,7 +2758,7 @@ function drawMove(){const f=F,tr=f.t==='tr',old=$('#sheet .sh'),sy=old?old.scrol
   <div class="keys">${[1,2,3,4,5,6,7,8,9,'000',0,'<'].map(k=>`<button data-a="key" data-v="${k}" ${k==='<'?'aria-label="Borrar"':''}>${k==='<'?ico('back'):k}</button>`).join('')}</div>
   <button class="btn" id="ok" data-a="savemove">${f.ed?'Guardar cambios':'Guardar'}</button>${f.ed&&f.t==='out'&&f.t0==='out'&&S.quick.length<MAXQ?'<button class="btn alt" style="margin-top:10px" data-a="toquick">Agregar a gastos frecuentes</button>':''}${!f.ed&&!f.goal&&f.t!=='tr'?`<button class="link rpt" data-a="torep">${ico('repeat')}Se repite todas las semanas</button>`:''}${f.ed?'<button class="btn del" data-a="delmove">Borrar movimiento</button>':''}`);
   $('#sheet .sh').scrollTop=sy;[...document.querySelectorAll('#sheet .sh .chips')].forEach((e,i)=>e.scrollLeft=xs[i]||0);amt()}
-function amt(){const f=F;{const e=$('#amt'),x=clp(f.amt);e.textContent=x;e.style.zoom=x.length>13?(13/x.length).toFixed(2):''}const bad=f.t==='tr'&&(!f.to||f.to===f.acc);$('#ok').disabled=!f.amt||bad;
+function amt(){const f=F;{const e=$('#amt'),x=clp(f.amt);e.textContent=x;e.style.fontSize='';if(x.length>13)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*13/x.length).toFixed(1)+'px'}const bad=f.t==='tr'&&(!f.to||f.to===f.acc);$('#ok').disabled=!f.amt||bad;
   let w='';if(f.t!=='in'&&f.amt){const o=S.moves.find(m=>m.id===f.ed),a=acc(f.acc),r=bal(a)-(o?delta(o,f.acc):0)-f.amt;w=r<0?`${a.name} queda en ${clp(r)}. ¿Falta anotar un ingreso?`:S.hide?'':`Te quedan ${clp(r)} en ${a.name}`}
   const lc=f.t==='out'&&f.amt?cat(f.cat):0;if(lc&&lc.lim){const o=S.moves.find(m=>m.id===f.ed),mm=f.date.slice(0,7),u=used(f.cat,mm)-(o&&o.t==='out'&&o.cat===f.cat&&o.date.startsWith(mm)?o.amt:0)+f.amt;if(u>lc.lim)w=`Con esto te pasas por ${clp(u-lc.lim)} en ${lc.name}`}
   if(bad)w='Elige dos cuentas distintas';$('#warn').textContent=w}
@@ -2952,9 +2952,10 @@ function onResume(){if(today()!==day0){day0=today();vm=curM();if(S.setup){autoAd
 setInterval(()=>{if(!document.hidden&&!ST&&!TR)onResume()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)onResume()});
 const raw=N.load();if(raw){try{S=clean(JSON.parse(raw))}catch(e){S=fresh()}}else S=fresh();
-autoAdd();render();TL.all();{const a=N.startAction();if(a)onAction(a);else if(S.setup&&!S.tour&&!INST)tour()}
-if(WEB&&!PRUEBA&&location.protocol==='https:'){const w=navigator.serviceWorker;if(w){/* Al volver a la app se busca una versión nueva; se cambia sola al salir, nunca mientras anotas. */
-  let had=!!w.controller,nueva=false;w.addEventListener('controllerchange',()=>{if(had)nueva=true;had=true;if(document.hidden&&nueva&&!F&&!W)location.reload()});
-  w.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{});else if(nueva&&!F&&!W)location.reload()})).catch(()=>{})}
+autoAdd();if(!S.setup)try{const x=JSON.parse(sessionStorage.mpW||'');sessionStorage.removeItem('mpW');S={...S,...x[0]};W=x[1]}catch(e){}
+render();TL.all();{const a=N.startAction();if(a)onAction(a);else if(S.setup&&!S.tour&&!INST)tour()}
+if(WEB&&!PRUEBA&&location.protocol==='https:'){const w=navigator.serviceWorker;if(w){/* Se busca una versión nueva al abrir y al volver. Se cambia sola si aún no tocas nada o al salir, nunca mientras anotas. La bienvenida sigue donde iba. */
+  let had=!!w.controller,nueva=false,tocada=false;addEventListener('pointerdown',()=>tocada=true,true);const cambia=()=>{if(!nueva||F||!document.hidden&&tocada)return;if(!S.setup&&W)try{sessionStorage.mpW=JSON.stringify([{theme:S.theme,lang:S.lang,cur:S.cur,lay:S.lay,big:S.big,bigId:S.bigId},W])}catch(e){}nueva=false;location.reload()};w.addEventListener('controllerchange',()=>{if(had)nueva=true;had=true;cambia()});
+  w.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){tocada=false;r.update().catch(()=>{})}else cambia()})).catch(()=>{})}
   navigator.storage?.persist?.().catch(()=>{})}
 </script></body></html>
